@@ -1,114 +1,152 @@
-# DHIS2 E-Portal
+# DHIS2 eResources Learning (Learning & Support Hub)
 
-A static learning portal prototype with step-by-step DHIS2 guidance, available in English and Lao. There is no build step, database, or backend. The whole site is plain HTML, CSS, and JavaScript plus image files.
+A static digital learning and reference portal providing step-by-step DHIS2 guidance, available in English and Lao (defaulting to Lao on first visit). There is no build step, database, or backend—the entire portal runs from plain HTML, CSS, and JavaScript plus external image and video assets.
 
 **Live site:** https://laohmis.github.io/dhis2-e-portal/
 
 ## What is included
 
-**Program Guidance**
+### Program Guidance
 
-| Program | Learning area | Status |
+| Program | Learning area / Module | Status |
 |---|---|---|
-| Surveillance 2.0 | Data Entry — Communicable Disease Case Report (codes 1–18) | Available |
-| Surveillance 2.0 | Data Entry — Malaria Case Report (code 19) | Available |
-| Surveillance 2.0 | Data Entry — Zero Case Report | Available |
-| Surveillance 2.0 | Data Entry — Weekly Completeness Report | Available |
-| Surveillance 2.0 | Data Analysis | Available |
-| Surveillance 2.0 | Standard Reports | Available |
-| Surveillance 2.0 | Data Quality | Coming soon |
-| Mother and Child (MCH) | Data Entry — Antenatal Care (ANC), Delivery Registry (mother and infant) | Available |
-| Mother and Child (MCH) | Data Entry — Postnatal Care, Family Planning | Coming soon |
-| Mother and Child (MCH) | Data Analysis — Antenatal Care (ANC) | Available |
-| Mother and Child (MCH) | Data Analysis — Delivery, Postnatal Care, Family Planning | Coming soon |
-| Mother and Child (MCH) | Standard Reports, Data Quality | Coming soon |
-| HIV | - | Coming soon |
-| TB | - | Coming soon |
+| Disease Surveillance 2.0 | About the Program (Background & SOP overview) | Available |
+| Disease Surveillance 2.0 | Data Entry — 01. Communicable Disease Case Report (codes 1–18) | Available |
+| Disease Surveillance 2.0 | Data Entry — 02. Malaria Case Report (code 19, Stages 1–4) | Available |
+| Disease Surveillance 2.0 | Data Entry — 03. Zero Case Report | Available |
+| Disease Surveillance 2.0 | Data Entry — 04. Completeness Report (Weekly submission) | Available |
+| Disease Surveillance 2.0 | Data Analysis — Data Visualizer (Pivot table) | Available |
+| Disease Surveillance 2.0 | Standard Reports — Reports App (NCLE line listing) | Available |
+| Maternal and Child Health (MCH) | Data Entry — Antenatal Care (ANC) | Available |
+| Maternal and Child Health (MCH) | Data Entry — Delivery Registry: Mother Data Entry | Available |
+| Maternal and Child Health (MCH) | Data Entry — Delivery Registry: Infant Data Entry | Available |
+| Maternal and Child Health (MCH) | Data Analysis — Antenatal Care (ANC) + Indicator Register | Available |
+| Maternal and Child Health (MCH) | Data Analysis — Delivery Registry + Indicator Register | Available |
+| Maternal and Child Health (MCH) | Data Analysis — Result Framework Dashboard: PDO 3 (Skilled birth attendance) | Available |
+| Maternal and Child Health (MCH) | Data Analysis — Result Framework Dashboard: PDO 4 (Infants receiving Penta3) | Available |
+| Maternal and Child Health (MCH) | Data Approval — Monthly Data Approval (MCH Version 2.1) | Available |
 
-**Other sections:** Home, DHIS2 Developments, DHIS2 Updates, and Resources.
+### Other Portal Sections
 
-**Features:** English / Lao language switch (the choice is remembered in the browser), click-to-enlarge screenshots, step-by-step navigation with a progress bar.
+- **Home:** Welcome banner and quick navigation cards to Program Guidance, DHIS2 Developments, DHIS2 Updates, and Resources.
+- **DHIS2 Developments:**
+  - *DHIS2 Developer Learning Paths (v1.3):* Competency framework covering Data Entry, Standard Report, Application, User Creation, Problem Solving, and Community Support, linked to the **Table of Annex** (Technical, DHIS2, and General skills + SOPs and Google Drive materials).
+  - *iCapture Developer Handbook:* Embedded developer documentation (7 chapters) for contributing to and maintaining the React/JavaScript iCapture application.
+- **DHIS2 Updates:** Feature update covering the HMIS Laos upgrade to DHIS2 2.42 (October 2026).
+- **Resources:** Direct access to the shared Google Drive folder (`04 - SOPs & Reference Materials`) for SOPs, manuals, training materials, and job aids.
+- **About:** Background, problem statement, purpose, objectives, and target users of DHIS2 eResources in Lao PDR.
+
+### Key Features
+
+- **Bilingual (Lao / English):** Instant language toggle in the top header; selection is saved in `localStorage` (`dhis2e_lang_v2`).
+- **Global Top-Bar Search:** Keyboard-accessible search across programs, lessons, developer paths, updates, and resources.
+- **URL Hash Routing & HMIS Embed Support:** Deep-linkable `#/` hashes for every page and lesson step (supporting browser Back/Forward) plus `postMessage` route synchronization for embedding inside `https://hmis.gov.la`.
+- **Interactive Lesson Player:** Collapsible numbered step rail, progress bar, branching decision points (*Patient Found* vs. *Patient Not Found* in CHR), click-to-enlarge screenshot lightbox, and a built-in Chrome Split View video tip (`split-view-guide.mp4`).
+- **Interactive Data-Use Exercises:** Unscored comprehension checkpoints, guided finding-note builder, and pre-sharing checklists inside the PDO 3 and PDO 4 dashboard lessons.
 
 ## Folder structure
 
-```
+```text
 dhis2-e-portal/
-├── index.html                 # the whole portal (text, lessons, logic)
+├── index.html                 # Complete portal (styles, translations, lessons, routing)
 ├── README.md
 └── assets/
     ├── disease surveillance/
-    │   └── data-entry/
-    │       ├── communicable Disease(codes 1–18)/
-    │       ├── malaria Case Report(code 19)/
-    │       ├── weekly completeness/
-    │       └── zero case/
+    │   ├── data-entry/
+    │   │   ├── communicable Disease(codes 1–18)/
+    │   │   ├── malaria Case Report(code 19)/
+    │   │   ├── weekly completeness/
+    │   │   └── zero case/
+    │   ├── data-analysis/
+    │   │   └── communicable Disease(codes 1–18)/
+    │   └── standard-report/
+    │       └── communicable Disease(codes 1–18)/
     ├── mch/
     │   ├── data-entry/
     │   │   ├── anc/
     │   │   └── delivery/
     │   │       ├── mother-data-entry/
     │   │       └── infant-data-entry/
-    │   └── data-analysis/
-    │       └── anc/
+    │   ├── data-analysis/
+    │   │   ├── anc/
+    │   │   ├── delivery/
+    │   │   └── Result Framework Dashboard/
+    │   │       ├── pdo3/
+    │   │       └── pdo4/
+    │   └── data-approval/
+    │       └── mch2.1-data approval/
+    ├── tutorials/
+    │   └── split-view-guide.mp4
     └── images/
         └── background-image/
+            └── dhis2-training-banner-background.jpeg
 ```
 
-Screenshots are separate image files, not embedded in `index.html`. This keeps the page small so it loads quickly, including on slow connections. Each new lesson gets its own folder under `assets/`.
+Screenshots and tutorial videos are stored as separate files rather than embedded in `index.html` to keep initial page loads fast on low-bandwidth connections. Each lesson module has its own subfolder under `assets/`.
 
-## Image naming rules
+## Image & media naming rules
 
-Each lesson step looks for an image named after its step ID. Names are **case-sensitive** and must match exactly, including the file extension.
+Each lesson step points to a `.png` file matching its step/screenshot ID. Paths and filenames are **case-sensitive** on GitHub Pages and must match `index.html` exactly:
 
-- Communicable Disease Case Report: `assets/disease surveillance/data-entry/communicable Disease(codes 1–18)/SUR-DE-001.png`, `SUR-DE-010A-01.png`, and so on
-- Malaria Case Report: `assets/disease surveillance/data-entry/malaria Case Report(code 19)/SUR-DE-MAL-001.png`, `SUR-DE-MAL-010A-01.png`, and so on
-- Zero Case Report: `assets/disease surveillance/data-entry/zero case/SUR-DE-ZCR-001.png`, and so on
-- Weekly Completeness Report: `assets/disease surveillance/data-entry/weekly completeness/SUR-DE-WR-001.png`, and so on
-- Antenatal Care: `assets/mch/data-entry/anc/MCH-ANC-001.png`, and so on
-- Delivery Registry mother entry: `assets/mch/data-entry/delivery/mother-data-entry/MCH-DR-MT-001.png`, and so on
-- Delivery Registry infant entry: `assets/mch/data-entry/delivery/infant-data-entry/MCH-DR-IF-001.png`, and so on
-- Antenatal Care data analysis: `assets/mch/data-analysis/anc/MCH-ANC-DA-001.png`, and so on
+- **Surveillance — Communicable Disease (1–18):** `assets/disease surveillance/data-entry/communicable Disease(codes 1–18)/SUR-DE-001.png`, `SUR-DE-010A-01.png`, etc.
+- **Surveillance — Malaria (19):** `assets/disease surveillance/data-entry/malaria Case Report(code 19)/SUR-DE-MAL-001.png`, `SUR-DE-MAL-010A-01.png`, etc.
+- **Surveillance — Zero Case Report:** `assets/disease surveillance/data-entry/zero case/SUR-DE-ZCR-001.png`, etc.
+- **Surveillance — Weekly Completeness:** `assets/disease surveillance/data-entry/weekly completeness/SUR-DE-WR-001.png`, etc.
+- **Surveillance — Data Analysis:** `assets/disease surveillance/data-analysis/communicable Disease(codes 1–18)/SUR-DA-001.png`, `SUR-DA-008-01.png`, etc.
+- **Surveillance — Standard Report:** `assets/disease surveillance/standard-report/communicable Disease(codes 1–18)/SUR-SR-001.png`, `SUR-SR-009-01.png`, etc.
+- **MCH — ANC Data Entry:** `assets/mch/data-entry/anc/MCH-ANC-DE-001.png`, `MCH-ANC-DE-010A-01.png`, etc. *(Note: step IDs are `MCH-ANC-001`, while image files use `MCH-ANC-DE-001.png`.)*
+- **MCH — Delivery Mother Data Entry:** `assets/mch/data-entry/delivery/mother-data-entry/MCH-DR-MT-001.png`, `MCH-DR-MT-010A-01.png`, etc.
+- **MCH — Delivery Infant Data Entry:** `assets/mch/data-entry/delivery/infant-data-entry/MCH-DR-IF-001.png`, etc.
+- **MCH — ANC Data Analysis:** `assets/mch/data-analysis/anc/MCH-ANC-DA-001.png`, `MCH-ANC-DA-008-01.png`, etc.
+- **MCH — Delivery Data Analysis:** `assets/mch/data-analysis/delivery/MCH-DR-DA-001.png`, `MCH-DR-DA-008-01.png`, etc.
+- **MCH — Result Framework Dashboard (PDO 3):** `assets/mch/data-analysis/Result Framework Dashboard/pdo3/MCH-PDO3-DA-001.png` through `MCH-PDO3-DA-013.png`. *(Practice/follow-up steps, optional ANC step `017`, and completion screens do not load screenshots.)*
+- **MCH — Result Framework Dashboard (PDO 4):** `assets/mch/data-analysis/Result Framework Dashboard/pdo4/MCH-PDO4-DA-001.png` through `MCH-PDO4-DA-013.png`. *(Practice/follow-up steps and completion screens do not load screenshots.)*
+- **MCH — Data Approval (v2.1):** `assets/mch/data-approval/mch2.1-data approval/MCH-DAPR-001.png`, `MCH-DAPR-007-01.png`, etc.
+- **Split View Tutorial Video:** `assets/tutorials/split-view-guide.mp4`
 
-The final "Lesson Completed" step of each lesson has no screenshot.
+The final "Lesson Completed" step of each lesson (and interactive practice steps in PDO 3 / PDO 4) intentionally has no screenshot (`null`).
 
-If a step shows a broken image, check three things: the file exists in the right folder, the name and extension match the step ID exactly, and the file has been pushed to GitHub. The page and its images must use the same format. If `index.html` asks for `.png`, the files must be `.png`.
+If a step shows a missing-image message, check three things:
+1. The image exists in the exact folder path expected by `index.html`.
+2. The filename and `.png` extension match the exact case (e.g., `.png` vs `.PNG`).
+3. The image file was committed and pushed to GitHub.
 
 ## Content register
 
-Lesson steps are prepared in the **DHIS2 E-Portal Content Register** (Excel). Each row has a Content ID, program, learning area, lesson, step title, screenshot ID, and the instruction text. The Content ID and Screenshot ID in the register are the names used in the portal and the image files. Tip: set the Step ID column to **Text** format in Excel, otherwise values such as `9-1` are converted to dates.
+Lesson steps are prepared in the **DHIS2 E-Portal Content Register** (Excel) and translation workbooks. Each row specifies a Content ID, program, learning area, lesson, step title, screenshot ID, and bilingual (English and Lao) instruction text.
+
+> **Tip:** Format the Step ID column as **Text** in Excel so values like `08-01` or `9-1` are not automatically converted into dates.
 
 ## Run locally
 
-Open `index.html` in a modern browser. Or, to test it the way a web server serves it, run this from the project folder:
+Open `index.html` directly in any modern browser, or serve the folder over a local HTTP server:
 
-```
+```bash
 python3 -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Then open `http://localhost:8000` in your browser.
 
 ## Add or update a lesson
 
-1. Prepare the steps (title, instruction, screenshot name) in the content register, in English and Lao.
-2. Save the screenshots in the folder used by the lesson under `assets/` (for example `assets/disease surveillance/data-entry/zero case/`), named exactly as in the register.
-3. Add the lesson to `index.html` (steps, groups, translations, and the learning area card).
-4. In GitHub Desktop, write a short summary and click **Commit to main**, then **Push origin**. Include the new images in the same commit.
-5. Wait one to three minutes for GitHub Pages to rebuild. The **Actions** tab shows a "pages build and deployment" run, and a green check means it is live.
-6. Hard-refresh the site (Ctrl+Shift+R, or Cmd+Shift+R on Mac) if you still see the old version.
+1. Prepare the lesson steps (titles, instructions, and screenshot IDs) in English and Lao in the content register.
+2. Save the `.png` screenshots in the lesson's folder under `assets/`, named exactly as specified.
+3. Add the step data, translations, search index entry, router lesson key, and module card to `index.html`.
+4. Commit `index.html` and the new images together to `main` and push to GitHub.
+5. Wait 1–3 minutes for the GitHub Pages **Actions** build to finish, then hard-refresh (`Ctrl+Shift+R` or `Cmd+Shift+R`) to verify.
 
 ## Deployment (GitHub Pages)
 
-The site is published from the `main` branch, root folder.
+The portal is deployed directly from the `main` branch root folder:
 
 - Repository **Settings → Pages**
 - Source: **Deploy from a branch**
 - Branch: **main**, folder **/ (root)**
 
-The site address follows the pattern `https://<owner>.github.io/<repository>/`. Renaming the repository or the owner changes the address, and GitHub does not redirect old Pages links. GitHub Pages on a free account needs the repository to be **public**, so do not store sensitive content in it.
+The public URL follows `https://<owner>.github.io/<repository>/`. Keep the repository free of credentials or sensitive health data, as GitHub Pages repositories on free accounts are public.
 
 ## Notes
 
-- This is a frontend-only prototype. It does not store user data, logins, or progress on a server.
-- Lao text should be reviewed by a Lao speaker before wider sharing.
-- Links to external resources (DHIS2 documentation, Google Drive folders, videos) open in a new tab and depend on those services being available.
-- If the portal later needs user accounts, progress tracking, or feedback forms, a backend or database can be added without changing the lesson content.
+- **Frontend-only:** No user accounts, server-side analytics, or personal health data are stored by this portal. Draft notes typed into PDO practice forms stay in memory for that step only and are never saved or transmitted.
+- **Translations:** Lao translations are synchronized with the project translation workbook and should be reviewed by a native Lao speaker when new modules are added.
+- **External links:** Google Drive folders, Google Sheets indicator registers, OpenProject SOPs, YouTube tutorials, and official DHIS2 documentation open in a new tab and depend on external availability.
